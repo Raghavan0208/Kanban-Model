@@ -84,26 +84,41 @@ return(
 className="
 max-w-7xl
 mx-auto
-p-10
+p-6
+md:p-10
 "
 >
 
 <div
 className="
-flex
-justify-between
+relative
+overflow-hidden
+rounded-2xl
+bg-[#6f7ae3]
 mb-8
+px-8
+py-10
+flex
+items-center
+justify-between
+gap-6
 "
 >
 
 <h1
 className="
+font-['Roboto_Slab']
+font-black
+uppercase
+tracking-wide
+text-[#d6ffd6]
 text-4xl
-font-bold
+md:text-6xl
+leading-none
 "
 >
 
-Flow Kanban
+Kanban Board
 
 </h1>
 
@@ -116,16 +131,21 @@ setOpen(true)
 }
 
 className="
-bg-black
-text-white
+shrink-0
+bg-[#d6ffd6]
+text-[#3a3f7a]
+font-bold
 px-5
-py-2
-rounded
+py-3
+rounded-lg
+shadow-md
+hover:brightness-95
+transition
 "
 
 >
 
-Add Task
++ Add Task
 
 </button>
 
@@ -143,7 +163,8 @@ onDragEnd
 className="
 grid
 grid-cols-1
-md:grid-cols-3
+sm:grid-cols-2
+lg:grid-cols-4
 gap-6
 "
 >
@@ -152,13 +173,15 @@ gap-6
 
 COLUMNS.map(
 
-column=>
+(column,index)=>
 
 (
 
 <Column
 
 key={column.id}
+
+index={index+1}
 
 title={column.title}
 

@@ -74,12 +74,13 @@ style={style}
 {...attributes}
 
 className="
-border
-rounded
-bg-white
+rounded-lg
+bg-[#d6ffd6]
 p-4
 cursor-move
-shadow
+shadow-sm
+hover:shadow-md
+transition-shadow
 "
 
 >
@@ -87,6 +88,7 @@ shadow
 <h3
 className="
 font-bold
+text-[#2c2f4a]
 "
 >
 
@@ -97,7 +99,9 @@ font-bold
 <p
 className="
 mt-2
-mb-4
+mb-3
+text-sm
+text-[#3a3f5c]
 "
 >
 
@@ -112,26 +116,22 @@ justify-end
 "
 >
 
-<button
-
+<button onPointerDown={(e)=> e.stopPropagation()}
 onClick={()=>
-
 dispatch({
-
 type:
 "DELETE_TASK",
 
 payload:
 task.id
-
 })
-
 }
-
 className="
+text-xs
+font-semibold
 text-red-500
+hover:text-red-600
 "
-
 >
 
 Delete

@@ -18,6 +18,8 @@ tasks:any[]
 
 dispatch:any
 
+index:number
+
 }
 
 function Column({
@@ -28,7 +30,9 @@ column,
 
 tasks,
 
-dispatch
+dispatch,
+
+index
 
 }:Props){
 
@@ -56,11 +60,13 @@ ref={setNodeRef}
 
 className={`
 
-rounded-xl
+rounded-2xl
 
 p-5
 
-min-h-[500px]
+min-h-[480px]
+
+transition-colors
 
 ${
 isOver
@@ -71,23 +77,46 @@ isOver
 
 :
 
-"bg-white"
+"bg-gray-200"
 
 }
-
-shadow
 
 `}
 
 >
 
-<h2
-className="text-xl font-bold mb-4"
+<div
+className="flex items-center gap-2 mb-4"
 >
 
-{title}
+<span
+className="
+flex
+items-center
+justify-center
+w-7
+h-7
+rounded-full
+bg-[#d6ffd6]
+text-sm
+font-bold
+text-[#3a3f7a]
+"
+>
+
+{index}
+
+</span>
+
+<h2
+className="text-base font-bold tracking-wide"
+>
+
+{title.toUpperCase()}
 
 </h2>
+
+</div>
 
 {
 
@@ -100,7 +129,9 @@ tasks.length===0
 <div
 className="
 text-center
-text-gray-400
+text-gray-500
+text-sm
+py-6
 "
 >
 
@@ -115,7 +146,7 @@ No tasks in this column
 (
 
 <div
-className="space-y-4"
+className="space-y-3"
 >
 
 {
